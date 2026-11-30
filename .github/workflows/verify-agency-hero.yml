@@ -1,0 +1,59 @@
+name: Verify Kurukshetra agency illustration
+on:
+  push:
+    branches: [codex/agency-live-image-check-20261130]
+permissions: {}
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Prepare the browser driver
+        run: |
+          test -x /usr/bin/google-chrome
+          npm install --prefix "$RUNNER_TEMP/agency-browser" --no-fund --no-audit --ignore-scripts --save-exact playwright-core@1.62.1
+      - name: Check public image selection at desktop and mobile widths
+        working-directory: ${{ runner.temp }}/agency-browser
+        run: |
+          node <<'JS'
+          const {chromium} = require('playwright-core');
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const origin = 'https://totemservices.org';
+          const pagePath = '/digital-marketing-agency-kurukshetra/';
+          const webp = '/assets/illustrations/marketing-lossless-v1.webp';
+          const png = '/assets/illustrations/marketing.png';
+          (async () => {
+            const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+            try {
+              for (const [width,height,dpr] of [[1280,900,1],[390,844,3]]) {
+                const context = await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,serviceWorkers:'block'});
+                await context.route('**/*', route => {
+                  const req = route.request(), url = new URL(req.url());
+                  const allowed = req.method()==='GET' && url.origin===origin &&
+                    (url.pathname === pagePath || (url.pathname.startsWith('/assets/') && ['stylesheet','image','font'].includes(req.resourceType())));
+                  return allowed ? route.continue() : route.abort();
+                });
+                const page = await context.newPage();
+                const requests = [];
+                page.on('request', req => {const path = new URL(req.url()).pathname;if ([webp,png].includes(path)) requests.push(path);});
+                const resp = await page.goto(origin+pagePath,{waitUntil:'load'});
+                assert.equal(resp.status(),200);
+                const img = page.locator('.seo-hero img.heroimg');
+                const observed = await img.evaluate(async e => {
+                  await e.decode();
+                  const box=e.getBoundingClientRect();
+                  return {source:new URL(e.currentSrc).pathname,fallback:e.getAttribute('src'),width:e.naturalWidth,height:e.naturalHeight,left:box.left,right:box.right,shownWidth:box.width};
+                });
+                assert.equal(observed.source,webp);
+                assert.equal(observed.fallback,png);
+                assert.deepEqual([observed.width,observed.height],[1428,1026]);
+                assert.ok(observed.shownWidth>0 && observed.left>=0 && observed.right<=width+1);
+                assert.deepEqual(requests,[webp]);
+                fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, width+'px at DPR '+dpr+' selected '+webp+' and decoded 1428 x 1026. One illustration request.\n\n');
+                console.log(JSON.stringify({width,height,dpr,observed,requests}));
+                await context.close();
+              }
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
+          JS
