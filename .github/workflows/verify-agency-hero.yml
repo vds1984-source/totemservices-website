@@ -2,24 +2,43 @@ name: Verify Kurukshetra agency illustration
 on:
   push:
     branches: [codex/agency-live-image-check-20261130]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   image:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: Check out the published illustration and agency page
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 9b2367adfde46e93ff59bf1ee93f60cca6e02aef
+          persist-credentials: false
+          sparse-checkout: |
+            digital-marketing-agency-kurukshetra
+            assets/illustrations
+            assets/style.css
+            assets/seo-hero-v1.css
+          sparse-checkout-cone-mode: false
       - name: Prepare the browser driver
         run: |
           test -x /usr/bin/google-chrome
           npm install --prefix "$RUNNER_TEMP/agency-browser" --no-fund --no-audit --ignore-scripts --save-exact playwright-core@1.62.1
-      - name: Check public image selection at desktop and mobile widths
+      - name: Check browser selection against the verified production bytes
         working-directory: ${{ runner.temp }}/agency-browser
         run: |
           node <<'JS'
           const {chromium} = require('playwright-core');
           const assert = require('node:assert/strict');
           const fs = require('node:fs');
-          const origin = 'https://totemservices.org';
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const origin = 'https://release.invalid';
+          const root = process.env.GITHUB_WORKSPACE;
+          for (const [name, expected] of [
+            ['digital-marketing-agency-kurukshetra/index.html','6b6829c1871c2c01b4e3ce6fb1196fd442c5090b9a9ce85b1b32503bc28b0d92'],
+            ['assets/illustrations/marketing-lossless-v1.webp','f541d165fad4088ac83b5cbadc3a9ca5fb1412f4b08435e3668ff69a488260df']
+          ]) assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex'),expected);
           const pagePath = '/digital-marketing-agency-kurukshetra/';
           const webp = '/assets/illustrations/marketing-lossless-v1.webp';
           const png = '/assets/illustrations/marketing.png';
@@ -32,7 +51,12 @@ jobs:
                   const req = route.request(), url = new URL(req.url());
                   const allowed = req.method()==='GET' && url.origin===origin &&
                     (url.pathname === pagePath || (url.pathname.startsWith('/assets/') && ['stylesheet','image','font'].includes(req.resourceType())));
-                  return allowed ? route.continue() : route.abort();
+                  if (!allowed) return route.abort();
+                  const name=url.pathname===pagePath ? 'digital-marketing-agency-kurukshetra/index.html' : url.pathname.slice(1);
+                  const file=path.resolve(root,name);
+                  if(!file.startsWith(root + path.sep) || !fs.existsSync(file)) return route.abort();
+                  const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/webp','.png':'image/png'};
+                  return route.fulfill({body:fs.readFileSync(file),contentType:mime[path.extname(file)] || 'application/octet-stream'});
                 });
                 const page = await context.newPage();
                 const requests = [];
