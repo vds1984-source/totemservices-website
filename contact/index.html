@@ -35,7 +35,8 @@ SCO 10A, Majha Market, Laxman Colony, Thanesar, Kurukshetra, Haryana – 136118
 <input class="field" id="enquiry-business" name="Business" aria-label="Business name" required maxlength="120" autocomplete="organization" type="text">
 </label>
 <label for="enquiry-phone">Phone / WhatsApp *
-<input class="field" id="enquiry-phone" name="Phone" aria-label="Phone / WhatsApp" required maxlength="30" autocomplete="tel" type="tel">
+<input class="field" id="enquiry-phone" name="Phone" aria-label="Phone / WhatsApp" required maxlength="30" autocomplete="tel" type="tel" pattern=" *\+?(?:[ .\(\)\-]*[0-9]){7,15}[ .\(\)\-]*" aria-describedby="enquiry-phone-hint" title="Use 7 to 15 digits, including the country code if you enter one.">
+<small id="enquiry-phone-hint">Use 7 to 15 digits, including the country code if you enter one.</small>
 </label>
 <label for="enquiry-email">Email
 <input class="field" id="enquiry-email" name="Email" aria-label="Email" maxlength="160" autocomplete="email" type="email">
