@@ -139,6 +139,10 @@ def check_site(root, paths):
             if form.get('method', '').lower() != 'post' or form.get('action') != '/api/contact.php':
                 failures.append((name, 'Enquiry form must POST to /api/contact.php'))
         for tag, attrs in page.tags:
+            href = (attrs.get('href') or '').strip().lower()
+            if tag == 'a' and href.startswith('tel:') and not href.startswith('tel:+'):
+                if not re.search(r';phone-context=[^;\s]+(?:;|$)', href):
+                    failures.append((name, 'Telephone link needs a global number or phone-context: ' + href))
             if tag in ('input', 'select', 'textarea') and attrs.get('type', '').lower() != 'hidden' and attrs.get('name') != 'website':
                 referenced = attrs.get('aria-labelledby', '').split()
                 named = bool(attrs.get('aria-label', '').strip()) or (bool(referenced) and all(item in ids for item in referenced)) or attrs.get('id') in labels
