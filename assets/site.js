@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }catch(trackingError){ /* Analytics must not interrupt contact actions. */ }
   };
 
-  // A phone or WhatsApp click is an intent signal, not a delivered enquiry.
+  // Contact link activations measure which routes visitors choose.
   // Delegation also covers the WhatsApp fallback inserted after a failed form.
   document.addEventListener('click',event=>{
     const link=event.target?.closest?.('a[href]');
@@ -65,6 +65,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     }else if(destination.protocol==='https:' && destination.hostname==='wa.me' &&
              destination.pathname==='/918278416000'){
       eventName='click_whatsapp';
+    }else if(destination.href==='mailto:info@totemservices.org'){
+      eventName='click_email';
     }
     if(!eventName) return;
 
