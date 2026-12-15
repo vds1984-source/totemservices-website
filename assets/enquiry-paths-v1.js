@@ -48,9 +48,30 @@
   const field = document.getElementById('enquiry-service');
   const brief = document.getElementById('tt-brief');
   if (field && brief) {
-    const code = new URLSearchParams(window.location.search).get('focus');
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('focus');
+    // A matching guide and focus pair offers a more specific, editable service.
+    // Preserve existing Service, campaign attribution and receipt formats.
+    const reviews = new Map([
+      ['ads-visits', ['followup', 'Google Ads review and cost per attended visit',
+        'Bring your Google Ads conversion breakdown and counts of bookings and visits. We’ll check which actions you can trace to a visit.']],
+      ['clinic-reels', ['clinic', 'Clinic reels and reception follow-up',
+        'Share a public reel and the question your reception desk hears most often. Please leave out patient names and records.']],
+      ['campus-visits', ['admissions', 'School enquiries and campus visits',
+        'Tell us the intake and one question parents ask before a visit. Please leave out family and student details.']]
+    ]);
+    const guide = params.get('guide');
+    const review = reviews.get(guide);
+    let topic = code;
+    if (review && review[0] === code && field.form?.elements.namedItem('FormType')?.value === 'consultation') {
+      const extra = new Option(review[1], review[1]);
+      extra.dataset.focus = guide;
+      field.add(extra, 1);
+      hints.set(guide, review[2]);
+      topic = guide;
+    }
     const options = Array.from(field.options);
-    const initial = hints.has(code) && options.find(o => o.dataset.focus === code);
+    const initial = hints.has(topic) && options.find(o => o.dataset.focus === topic);
     if (initial && !field.value) {
       initial.defaultSelected = true;
       field.value = initial.value;
