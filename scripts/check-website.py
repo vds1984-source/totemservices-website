@@ -21,6 +21,7 @@ DEVELOPMENT = {'.git', '.github', 'scripts', 'tests', 'docs', 'node_modules'}
 FORM_TYPES = {
     'contact/index.html': 'contact',
     'book-consultation/index.html': 'consultation',
+    'industries/healthcare-marketing/index.html': 'consultation',
     'request-proposal/index.html': 'proposal',
 }
 
