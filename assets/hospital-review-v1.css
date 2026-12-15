@@ -64,7 +64,9 @@
 .hr-request form .wide { grid-column:1/-1 }
 .hospital main .hr-request form p { margin:8px 0 0; font-size:14px; color:var(--muted) }
 .hr-request label { display:block; font-size:14px; font-weight:700 }
-.hr-request .field { display:block; font:400 16px/1.45 Inter,Arial,sans-serif; border:1px solid #7d9084; padding:11px 13px; margin-top:4px; color:var(--ink); background:#fff; border-radius:9px }
+.hr-qualification { display:grid; grid-template-columns:1fr 1.12fr; gap:12px }
+.hr-qualification label { min-width:0 }
+.hr-request .field { min-width:0; max-width:100%; height:48px; display:block; font:400 16px/1.45 Inter,Arial,sans-serif; border:1px solid #7d9084; padding:11px 13px; margin-top:4px; color:var(--ink); background:#fff; border-radius:9px }
 .hr-request small { display:block; font-weight:400; font-size:12px; margin-top:4px }
 .hospital main .hr-request .hr-privacy { margin:0; font-size:13px }
 .hr-request .hr-next[hidden] { display:none }
@@ -123,6 +125,7 @@
  .hospital main .hr-work article p { margin:12px 0 }
  .hospital main .hr-work article .hr-label { margin-top:0 }
 }
+@media(max-width:490px){ .hr-qualification { grid-template-columns:minmax(0,1fr) } }
 @media(max-width:375px){
  .hospital main .wrap { padding-inline:16px }
  .hr-sample,.hr-request form,.hr-work article { padding:16px }

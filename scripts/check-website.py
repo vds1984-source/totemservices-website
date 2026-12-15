@@ -136,6 +136,13 @@ def check_site(root, paths):
             if len(lead_forms) != 1: failures.append((name, 'Expected exactly one enquiry form'))
             types = [a.get('value') for t, a in page.tags if t == 'input' and a.get('name') == 'FormType']
             if types != [FORM_TYPES[name]]: failures.append((name, 'Enquiry form type does not match the page'))
+        if name == 'industries/healthcare-marketing/index.html':
+            inputs = {a.get('name'): a for t, a in page.tags if t in ('input', 'select')}
+            for key in ('Name', 'Business', 'City', 'Challenge', 'Phone'):
+                if 'required' not in inputs.get(key, {}):
+                    failures.append((name, 'Missing required hospital review field ' + key))
+            if inputs.get('Service', {}).get('value') != 'Hospital Booking Review (healthcare page)':
+                failures.append((name, 'Missing hospital review source label'))
         for form in lead_forms:
             if form.get('method', '').lower() != 'post' or form.get('action') != '/api/contact.php':
                 failures.append((name, 'Enquiry form must POST to /api/contact.php'))
