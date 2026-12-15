@@ -1,0 +1,6 @@
+DirectoryIndex index.php index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^$ index.php [L]
+RewriteRule ^([a-z0-9][a-z0-9-]{0,159})/?$ index.php?job=$1 [L]
+</IfModule>
