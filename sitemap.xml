@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://totemservices.org/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/digital-marketing-agency-kurukshetra/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/digital-marketing-north-haryana/</loc>
@@ -14,11 +14,11 @@
   </url>
   <url>
     <loc>https://totemservices.org/services/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/services/performance-marketing/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/services/social-media-marketing/</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://totemservices.org/services/seo-geo/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/services/website-development/</loc>
@@ -34,6 +34,7 @@
   </url>
   <url>
     <loc>https://totemservices.org/services/creative-production/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/services/branding-design/</loc>
@@ -57,7 +58,7 @@
   </url>
   <url>
     <loc>https://totemservices.org/industries/healthcare-marketing/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/industries/education-marketing/</loc>
@@ -74,10 +75,10 @@
   </url>
   <url>
     <loc>https://totemservices.org/work/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://totemservices.org/work/video-reels/</loc><lastmod>2026-10-03</lastmod>
+    <loc>https://totemservices.org/work/video-reels/</loc><lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/work/websites/</loc>
@@ -97,11 +98,11 @@
   </url>
   <url>
     <loc>https://totemservices.org/case-studies/sobti-nursing-home-healthcare-marketing/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/case-studies/virk-fertility-ivf-marketing/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/about/</loc>
@@ -143,11 +144,11 @@
   </url>
   <url>
     <loc>https://totemservices.org/contact/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/book-consultation/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://totemservices.org/request-proposal/</loc>
@@ -180,5 +181,9 @@
 <url><loc>https://totemservices.org/insights/hospital-enquiries-versus-appointments/</loc><lastmod>2026-12-04</lastmod></url><url><loc>https://totemservices.org/insights/ivf-clinic-marketing-agency-questions/</loc><lastmod>2026-12-04</lastmod></url>  <url>
     <loc>https://totemservices.org/insights/restaurant-offer-design-brief/</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://totemservices.org/agency-partners/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
