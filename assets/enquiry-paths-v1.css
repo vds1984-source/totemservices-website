@@ -127,3 +127,10 @@
 .tt-form #lead-form:focus-visible { outline:2px solid #455f27; outline-offset:8px }
 .tt-form .leadform label #enquiry-phone-hint { display:block; font-size:13px }
 @media(max-width:660px){.tt-form .leadform{gap:12px}.tt-form #lead-form { scroll-margin-top:96px }}
+
+/* Prevent intrinsic image widths from expanding the services grid before lazy loading. */
+#services-list .grid3 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#services-list .card { min-width:0; overflow-wrap:anywhere }
+#services-list .service-card-art { min-width:0; max-width:100% }
+@media(max-width:950px){#services-list .grid3 { grid-template-columns:repeat(2,minmax(0,1fr)) }}
+@media(max-width:650px){#services-list .grid3 { grid-template-columns:minmax(0,1fr) }}
