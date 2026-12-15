@@ -1,0 +1,136 @@
+/* Totem project examples and enquiry paths. Scoped to the updated pages. */
+@media(min-width:1101px){
+  .nav.tt-nav { gap:clamp(11px,1.32vw,19px); font-size:13px }
+  .nav.tt-nav a { white-space:nowrap }
+  .nav.tt-nav .btn { padding:12px 16px }
+}
+.tt { --ink:#202b24; --leaf:#455f27; --paper:#f7f5ed; --edge:#d9ded0; color:var(--ink); font-family:Inter,Arial,sans-serif; line-height:1.58 }
+.tt *, .tt *::before, .tt *::after { box-sizing:border-box }
+.tt .wrap { width:100%; max-width:1240px; padding-inline:clamp(20px,4vw,46px); margin-inline:auto }
+.tt h1,.tt h2,.tt h3 { font-family:Manrope,Inter,Arial,sans-serif; text-wrap:balance; margin:0; color:inherit }
+.tt h1 { font-size:clamp(40px,4.65vw,68px); line-height:1.06; letter-spacing:-.049em; max-width:21ch }
+.tt h1 span { display:block; color:var(--leaf) }
+.tt h2 { font-size:clamp(30px,3.45vw,48px); letter-spacing:-.04em; line-height:1.12; max-width:29ch }
+.tt h3 { font-size:clamp(21px,2vw,26px); line-height:1.22; letter-spacing:-.025em }
+.tt p { font-size:16px; line-height:1.6; margin:13px 0; color:#445044; max-width:68ch }
+.tt .tt-intro { max-width:56ch; margin:20px 0; font-size:clamp(16px,1.45vw,19px) }
+.tt .tt-label { display:block; color:var(--leaf); font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; margin:0 0 14px }
+.tt .tt-note { color:#505b52; font-size:14px; line-height:1.55 }
+.tt a,.work-card .work-video-note a { color:var(--leaf,#455f27); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; font-weight:700 }
+.tt a:hover,.work-card .work-video-note a:hover { text-decoration-thickness:2px }
+.tt a:focus-visible,.tt summary:focus-visible,.tt video:focus-visible { outline:3px solid #ac721d; outline-offset:4px }
+.tt .tt-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; margin-top:24px; font-size:15px }
+.tt .tt-button { display:inline-flex; justify-content:center; align-items:center; min-height:48px; color:white; background:#283829; border-radius:32px; padding:13px 21px; font-size:15px; font-weight:700; text-decoration:none; line-height:1.35; text-align:center }
+.tt .tt-button:hover { background:var(--leaf); color:white }
+.tt-intro-block { padding:clamp(40px,5vw,72px) 0; background:linear-gradient(115deg,#fcfaf4 16%,#f0f2e7 100%) }
+.tt-grid { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:clamp(26px,4vw,60px); align-items:center }
+.tt-grid > *, .tt-board > *, .tt-pair > * { min-width:0 }
+.tt .tt-board { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(16px,2vw,30px); align-items:center; margin:0; padding:16px 22px 16px 16px; border-radius:24px; color:white; background:#203329; box-shadow:0 16px 36px #23372316 }
+.tt-board video { width:100%; display:block; border-radius:13px; background:#101510; height:auto; aspect-ratio:9/16; object-fit:contain }
+.tt-board .tt-label { color:#d4dfa2; font-size:10px }
+.tt-board p,.tt-dark p { color:#e0e8dd; font-size:15px }
+.tt-board a,.tt-dark a { color:#e3ebae; font-size:14px }
+.tt-board figcaption { padding-block:8px; font-size:14px; line-height:1.55 }
+.tt-board .tt-count { display:block; font-size:clamp(26px,2.75vw,36px); font-weight:800; line-height:1.1; margin-bottom:9px; letter-spacing:-.04em }
+.tt-section { padding:clamp(42px,5.5vw,76px) 0 }
+.tt-cream { background:var(--paper) }
+.tt-dark { color:#fff; background:#21352a }
+.tt-dark .tt-label {color:#d4dfa2}
+.tt .tt-sheet { padding:clamp(22px,2.8vw,36px); background:white; border:1px solid var(--edge); border-radius:18px; box-shadow:0 12px 25px #23372309 }
+.tt .tt-lines { padding:0; margin:20px 0 6px; list-style:none }
+.tt-lines li { padding:14px 0; border-top:1px solid var(--edge); font-size:15px }
+.tt-lines li strong { display:block; font-weight:800; color:var(--leaf) }
+.tt-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,3vw,36px); margin-top:26px }
+.tt-pair article { border-top:2px solid #708653; padding-top:22px }
+.tt-pair .tt-photo { display:block; border-radius:12px; width:100%; height:clamp(160px,19vw,255px); object-fit:cover; object-position:center 36%; margin-bottom:22px }
+.tt .tt-routes { margin-top:24px; border-bottom:1px solid var(--edge) }
+.tt .tt-route { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr) minmax(140px,.68fr); gap:22px; align-items:center; border-top:1px solid var(--edge); padding:21px 0 }
+.tt-route p { margin:0; font-size:15px }
+.tt-route h3 { font-size:21px }
+.tt-route > a { justify-self:end; font-size:15px }
+.tt details { margin-top:18px; border-top:1px solid var(--edge); padding:16px 0 }
+.tt summary { cursor:pointer; font-weight:750 }
+.tt table { width:100%; border-collapse:collapse; margin:14px 0; font-variant-numeric:tabular-nums }
+.tt td,.tt th { padding:10px 2px; border-bottom:1px solid var(--edge); font-size:14px; text-align:right }
+.tt tr > :first-child { text-align:left; padding-right:8px }
+.tt tbody th { font-weight:500 }
+.tt [id],.tt[id],.work-card[id],.tt-form #lead-form { scroll-margin-top:100px }
+.tt-form { padding:40px 0 56px; background:#f7f5ed }
+.tt-form .tt-grid { align-items:start; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) }
+.tt-form .tt-sheet { min-width:0 }
+.tt-form .leadform { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start }
+.tt-form .leadform label,.tt-form .leadform p { margin:0; font-size:14px; line-height:1.5 }
+.tt-form .leadform .field { margin-top:5px; font-size:16px; padding:11px; min-width:0; background:#fff; color:#222 }
+.tt-form .leadform .wide { grid-column:1/-1 }
+.tt-form details { margin:0; padding:8px 0 }
+.tt-form .tt-optional { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-top:14px }
+.tt-form .leadform .btn { cursor:pointer; padding:16px; text-align:center; color:white; border:none; background:#283829 }
+.tt-form .leadform .btn:disabled { opacity:.7; cursor:wait }
+.tt-form .form-status a { color:inherit }
+.tt-form .tt-label { margin-bottom:10px }
+.tt-form h1 { font-size:clamp(34px,4.25vw,52px) }
+.tt-form .tt-brief { display:block; border-left:3px solid #718c42; padding-left:14px; margin:20px 0; color:#283829 }
+.tt-form .tt-brief:empty { display:none }
+@media(max-width:980px){
+ .tt-grid,.tt-form .tt-grid { grid-template-columns:minmax(0,1fr); gap:26px }
+ .tt .tt-board { max-width:620px; grid-template-columns:minmax(0,210px) minmax(0,1fr) }
+ .tt .tt-route { grid-template-columns:1fr 1.25fr; gap:10px 24px }
+ .tt-route > a { grid-column:2; justify-self:start }
+ .tt-form .tt-grid { gap:14px }
+ .tt-form .tt-brief { margin:12px 0 }
+}
+@media(max-width:660px){
+ .tt h1 { font-size:clamp(34px,9.2vw,46px); line-height:1.09 }
+ .tt-intro-block,.tt-form { padding:32px 0 }
+ .tt .tt-intro { margin:14px 0 }
+ .tt .tt-actions { margin-top:18px; gap:14px 18px }
+ .tt .tt-board { grid-template-columns:minmax(0,45%) minmax(0,1fr); gap:14px; padding:12px; border-radius:18px }
+ .tt-board h3 { font-size:18px }
+ .tt-board p,.tt-board a { font-size:13px }
+ .tt-board p { margin:8px 0 }
+ .tt-board .tt-label { font-size:9px; letter-spacing:.08em; margin-bottom:7px }
+ .tt .tt-pair,.tt .tt-route,.tt-form .leadform,.tt-form .tt-optional { grid-template-columns:minmax(0,1fr) }
+ .tt-route > a { grid-column:auto }
+ .tt .tt-sheet { padding:18px }
+ .tt table td,.tt table th { font-size:13px }
+ .tt-form .tt-sheet { padding:16px }
+ .tt-form h1 { font-size:33px }
+ .tt-form .tt-intro { font-size:15px }
+}
+@media(max-width:380px){
+ .tt .tt-board { grid-template-columns:1fr }
+ .tt-board video { max-width:200px; margin:auto }
+ .tt-board figcaption { padding:0 6px 8px }
+ .tt-board p,.tt-board a { font-size:14px }
+}
+@media(prefers-reduced-motion:reduce){html:has(.tt){scroll-behavior:auto}}
+
+.tt-form .leadform .field:focus-visible { outline:2px solid #455f27; outline-offset:2px }
+.tt .tt-board h3 { color:white }
+.tt-form .tt-sheet { overflow-wrap:anywhere }
+.tt-form .leadform label,.tt-form .leadform details,.tt-form .tt-optional > * { min-width:0 }
+.tt-form .leadform .btn { white-space:normal }
+.work-card .work-card-body .work-video-note { font-size:14px; line-height:1.6 }
+.tt .tt-board figcaption,.tt td,.tt th,.tt .tt-sheet { overflow-wrap:anywhere }
+.tt-form .leadform .form-status.success { color:#28451a }
+.tt-form .leadform .form-status.error { color:#7a2f27 }
+@media (max-width:660px) {
+ .tt-form .tt-optional { grid-template-columns:minmax(0,1fr) }
+ .tt-board video { min-width:0 }
+ .tt-form .tt-sheet { max-width:100% }
+ .tt-form .leadform .field { max-width:100% }
+}
+
+.tt-form .leadform .tt-brief { margin:0; font-size:14px }
+.tt-form .leadform .tt-form-title strong { font-size:19px; letter-spacing:-.02em }
+.tt-form #lead-form { scroll-margin-top:106px }
+.tt-form #lead-form:focus-visible { outline:2px solid #455f27; outline-offset:8px }
+.tt-form .leadform label #enquiry-phone-hint { display:block; font-size:13px }
+@media(max-width:660px){.tt-form .leadform{gap:12px}.tt-form #lead-form { scroll-margin-top:96px }}
+
+/* Prevent intrinsic image widths from expanding the services grid before lazy loading. */
+#services-list .grid3 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#services-list .card { min-width:0; overflow-wrap:anywhere }
+#services-list .service-card-art { min-width:0; max-width:100% }
+@media(max-width:950px){#services-list .grid3 { grid-template-columns:repeat(2,minmax(0,1fr)) }}
+@media(max-width:650px){#services-list .grid3 { grid-template-columns:minmax(0,1fr) }}
