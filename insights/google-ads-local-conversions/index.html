@@ -61,10 +61,10 @@
 <h3>Cost per attended visit</h3>
 <p>These starting figures are fictional. Replace them with your totals. Use only people who booked from this group, and count each person’s first attendance. Exclude walk-ins, duplicates, test leads and suppliers.</p>
 <div class="tt-calc">
-<label>Ad spend in rupees<input type="number" inputmode="decimal" id="visit-spend" min="0" max="1000000000" step="0.01" value="12000" autocomplete="off"></label>
-<label>Qualified enquiries<input type="number" inputmode="numeric" id="visit-qualified" min="0" max="100000000" step="1" value="40" autocomplete="off"></label>
-<label>People who booked<input type="number" inputmode="numeric" id="visit-booked" min="0" max="100000000" step="1" value="20" autocomplete="off"></label>
-<label>People who attended<input type="number" inputmode="numeric" id="visit-attended" min="0" max="100000000" step="1" value="15" autocomplete="off"></label>
+<label for="visit-spend">Ad spend in rupees<input type="number" inputmode="decimal" id="visit-spend" min="0" max="1000000000" step="0.01" value="12000" autocomplete="off"></label>
+<label for="visit-qualified">Qualified enquiries<input type="number" inputmode="numeric" id="visit-qualified" min="0" max="100000000" step="1" value="40" autocomplete="off"></label>
+<label for="visit-booked">People who booked<input type="number" inputmode="numeric" id="visit-booked" min="0" max="100000000" step="1" value="20" autocomplete="off"></label>
+<label for="visit-attended">People who attended<input type="number" inputmode="numeric" id="visit-attended" min="0" max="100000000" step="1" value="15" autocomplete="off"></label>
 </div>
 <output aria-live="polite" for="visit-spend visit-qualified visit-booked visit-attended">At ₹12,000 for 15 attended visits, ad spend per visit is ₹800.</output>
 <button type="button">Restore example</button>
