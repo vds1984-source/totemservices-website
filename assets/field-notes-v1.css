@@ -1,0 +1,56 @@
+/* Evidence tables and local worksheets for Totem Insights. */
+.tt-report { color:#203329; overflow-wrap:anywhere }
+.tt-report .wrap { max-width:950px }
+.tt-report .tt-intro-block { background:linear-gradient(120deg,#f8f7f1,#f3f5ec); padding-block:clamp(36px,5vw,68px) }
+.tt-report .tt-intro-block h1 { font-size:clamp(34px,4.8vw,62px); line-height:1.08; max-width:24ch; letter-spacing:-.045em; margin:18px 0 }
+.tt-report .tt-intro-block p,.tt-report .tt-section p,.tt-report li { max-width:70ch; font-size:clamp(16px,1.4vw,18px); line-height:1.72 }
+.tt-report .tt-section { padding:clamp(30px,4vw,54px) 0 }
+.tt-report .tt-section h2 { max-width:35ch; font-size:clamp(27px,3.25vw,40px); margin:0 0 16px; line-height:1.16 }
+.tt-report h3 { margin:26px 0 8px; font-size:22px }
+.tt-report .tt-note,.tt-report .tt-intro-block .tt-note { font-size:14px; color:#526052 }
+.tt-report table { width:100%; table-layout:fixed; margin:24px 0 18px; background:white; color:#1d3025 }
+.tt-report th,.tt-report td { font-size:clamp(13px,1.6vw,16px); padding:13px 10px; line-height:1.45 }
+.tt-report thead { background:#23392b; color:#fff }
+.tt-report tr > :first-child { width:42%; padding-left:14px }
+.tt-report tr > :last-child { padding-right:14px }
+.tt-report tbody tr:last-child { background:#eaf0df }
+.tt-report tbody tr:last-child > * { font-weight:750 }
+.tt-report tbody th { text-align:left }
+.tt-report .tt-sheet { background:#fff; padding:clamp(16px,3vw,32px) }
+.tt-report .tt-sheet p { font-size:16px }
+.tt-report .tt-sheet h3 { margin-top:0 }
+.tt-report .tt-board { margin:24px 0 0; grid-template-columns:minmax(0,190px) minmax(0,1fr); max-width:730px }
+.tt-report .tt-board p { color:#f5f7f3; font-size:16px }
+.tt-report .tt-board a { color:#e3ebae }
+.tt-report .tt-actions { margin:22px 0 0 }
+.tt-report ol { padding-left:24px }
+.tt-report li { margin-bottom:12px; padding-left:6px }
+.tt-report li::marker { font-weight:bold; color:#455f27 }
+.tt-report .tt-calc { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:22px 0 }
+.tt-calc label { font-size:15px; font-weight:650; line-height:1.45; display:flex; flex-direction:column; justify-content:space-between }
+.tt-calc input { border:1px solid #586b5a; border-radius:9px; padding:12px; min-width:0; width:100%; font:inherit; font-size:17px; background:white; color:#1d3025; margin:7px 0 0 }
+.tt-report output { display:block; padding:18px; background:#203329; color:white; border-radius:10px; font-weight:650; line-height:1.8; margin:16px 0; font-variant-numeric:tabular-nums }
+.tt-report button { cursor:pointer; font:inherit; font-weight:700; padding:10px 16px; background:#fff; color:#304127; border:1px solid #465e3e; border-radius:24px }
+.tt-report :is(input,button):focus-visible { outline:3px solid #945e0a; outline-offset:3px }
+.tt-report .tt-section[id],.tt-report .tt-sheet[id]{ scroll-margin-top:100px }
+.tt-report .tt-compare { margin:28px 0; padding:24px; border-radius:16px; background:#21352a; color:#fff }
+.tt-report .tt-compare p { color:#fff; margin:0 0 14px; font-size:15px }
+.tt-report .tt-compare div { display:flex; height:18px; overflow:hidden; border-radius:3px; background:#566653; margin:0 0 8px }
+.tt-report .tt-compare b { background:#e4cb8a }
+.tt-report .tt-compare i { background:#a0c1ab }
+.tt-report .tt-compare small { color:#f6f6ee; font-size:13px; display:block; margin-top:18px }
+@media(max-width:600px) {
+ .tt-report .tt-calc,.tt-report .tt-board { grid-template-columns:minmax(0,1fr) }
+ .tt-report .tt-board video { max-width:205px; margin:auto }
+ .tt-report .tt-board figcaption { padding:8px 6px }
+ .tt-report .tt-compare { padding:17px }
+ .tt-report tr > :first-child { width:40%; padding-left:6px }
+ .tt-report th,.tt-report td { padding:10px 4px }
+ .tt-report tr > :last-child { padding-right:6px }
+}
+@media print {
+ .tt-report .tt-intro-block,.tt-report .tt-section { padding:12px 0 }
+ .utility, .header, .footer, .wa, .mobilebar, .tt-report .tt-actions, .tt-report button, .tt-report .tt-board { display:none!important }
+ .tt-report .tt-sheet,.tt-report table { break-inside:avoid }
+ .tt-report output, .tt-report thead { color:#111 }
+}
