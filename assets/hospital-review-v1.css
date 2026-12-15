@@ -1,0 +1,135 @@
+/* Loaded only on /industries/healthcare-marketing/. */
+.hospital { --pine:#153c32; --green:#255735; --ink:#132f28; --muted:#465d56; --line:#d2dcd4; --cream:#f7f5ec; --lime:#d6ea94 }
+.hospital .utility,.hospital .nav .btn,.hospital .mobilebar { background:var(--pine) }
+.hospital .nav .btn:hover { background:#326341 }
+.hospital main { color:var(--ink); font-size:16px; line-height:1.58; overflow-wrap:anywhere }
+.hospital main .wrap { max-width:1240px; padding-inline:clamp(20px,4vw,46px) }
+.hospital main :is(h1,h2,h3) { margin:0; font-weight:800; text-wrap:balance; letter-spacing:-.041em; line-height:1.1 }
+.hospital main h1 { font-size:clamp(42px,4.5vw,65px); line-height:1.06 }
+.hospital main h2 { font-size:clamp(32px,3.3vw,48px); max-width:28ch }
+.hospital main h3 { font-size:clamp(21px,1.8vw,26px); line-height:1.2; letter-spacing:-.028em }
+.hospital main p { margin:14px 0; text-wrap:pretty }
+.hospital main .hr-label { text-transform:uppercase; font-size:12px; font-weight:700; letter-spacing:.115em; color:#47632e; margin:0 0 13px; line-height:1.49 }
+.hospital main a:not(.hr-btn,.hr-cover a) { color:var(--green); font-weight:700; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px }
+.hospital main a:not(.hr-btn):hover { text-decoration-thickness:2px }
+.hospital :is(a,button,input,summary,video,form):focus-visible { outline:3px solid #347cb0; outline-offset:4px; box-shadow:0 0 0 4px white }
+.hospital main [id],.hospital main :is(a,input,button,summary,video) { scroll-margin-block:98px 75px }
+.hr-split { display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); align-items:center; gap:clamp(36px,5vw,76px) }
+.hr-hero,.hr-request { background:var(--pine); color:#fff }
+.hr-hero { padding-block:clamp(44px,4.8vw,72px); background:linear-gradient(110deg,#10352e 15%,#1b493a) }
+.hospital :is(.hr-hero,.hr-request) .hr-label { color:var(--lime) }
+.hospital main :is(.hr-hero,.hr-request) .hr-split > div > a:not(.hr-btn),.hospital main .hr-request .hr-split > div p a { color:var(--lime) }
+.hospital main .hr-intro { font-size:clamp(17px,1.35vw,19px); line-height:1.55; margin:18px 0 24px; max-width:56ch; color:#edf3ed }
+.hr-path { padding-top:21px; border-top:1px solid #ffffff40; display:grid; justify-items:start; gap:10px }
+.hr-path > span { font-size:13px; color:#d5e3dd }
+.hr-btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:52px; text-align:center; border-radius:13px; background:var(--pine); color:white; font:700 16px/1.35 Inter,Arial,sans-serif; padding:14px 21px; border:0; cursor:pointer }
+.hr-btn:hover { background:#296040 }
+.hr-btn:disabled { background:#526e62; cursor:progress }
+.hr-btn span,.hr-new span { font-size:19px; line-height:1 }
+.hr-lime { color:#163729; background:var(--lime) }
+.hr-lime:hover { background:#ebffb3 }
+.hr-new { display:inline-block; padding:14px 0 4px }
+.hr-cover { margin:0; border-radius:24px; overflow:hidden; background:var(--cream); box-shadow:0 24px 60px #021d1844; color:var(--pine) }
+.hr-cover a { display:block }
+.hr-cover:focus-within { outline:4px solid var(--lime); outline-offset:5px }
+.hr-cover img { display:block; width:100%; height:auto; aspect-ratio:1.58; object-fit:cover; object-position:center }
+.hr-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 24px; font:800 clamp(19px,1.65vw,24px)/1.35 Manrope,Arial,sans-serif; letter-spacing:-.02em }
+.hr-caption small { display:block; font:600 13px/1.5 Inter,Arial,sans-serif; color:var(--muted); margin-bottom:3px; letter-spacing:0 }
+.hr-caption > span:last-child { flex:none; width:44px; height:44px; display:grid; place-items:center; border:1px solid #acc2ae; border-radius:50% }
+.hr-cover a:hover .hr-caption > span:last-child { background:var(--lime) }
+.hr-block { padding-block:clamp(52px,6vw,88px) }
+.hr-copy { max-width:68ch; font-size:17px; color:var(--muted) }
+.hr-work,.hr-services { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.5vw,36px); margin:34px 0 }
+.hr-work article { background:#f2f5ef; border-radius:20px; display:flex; flex-direction:column; align-items:center; padding:22px; gap:22px; min-width:0 }
+.hr-work video { display:block; background:#122d24; width:100%; max-width:184px; height:auto; aspect-ratio:9/16; border-radius:14px }
+.hr-work article > div { display:flex; flex-direction:column; flex:1; gap:14px; width:100% }
+.hospital main .hr-work p { margin:0 }
+.hr-work article > div > a { margin-top:auto }
+.hr-work article,.hr-services article { font-size:15px }
+.hr-work article p,.hr-services p { color:#394f45 }
+.hr-links { display:flex; flex-wrap:wrap; gap:14px 32px; align-items:center; margin-top:26px }
+.hr-tint { background:var(--cream) }
+.hr-sample,.hr-request form { color:var(--ink); background:white; border-radius:22px; padding:clamp(22px,2.5vw,36px); box-shadow:0 8px 34px #11291e0d }
+.hr-sample dl { display:grid; grid-template-columns:repeat(3,1fr); margin:18px 0 20px; padding:10px 0 16px; border-bottom:1px solid var(--line) }
+.hr-sample dl div { text-align:center; display:flex; flex-direction:column-reverse; gap:6px }
+.hr-sample dl div + div { border-left:1px solid var(--line) }
+.hr-sample dd { margin:0; font:800 clamp(32px,3vw,46px)/1 Manrope,Arial,sans-serif; color:var(--green); letter-spacing:-.04em }
+.hr-sample dt { font-size:14px; font-weight:600 }
+.hospital main summary { cursor:pointer; font-weight:700; padding:12px 0; color:var(--green) }
+.hospital main details p { margin-top:0 }
+.hr-sample blockquote { margin:0; padding:12px 16px; border-left:3px solid #799747; background:#f4f7ec; font-size:17px }
+.hr-request .hr-split > div p:not(.hr-label) { color:#e0ece4; margin-top:20px; font-size:17px }
+.hr-request form { grid-template-columns:minmax(0,1fr); gap:12px }
+.hr-request form > * { min-width:0 }
+.hr-request form .wide { grid-column:1/-1 }
+.hospital main .hr-request form p { margin:8px 0 0; font-size:14px; color:var(--muted) }
+.hr-request label { display:block; font-size:14px; font-weight:700 }
+.hr-qualification { display:grid; grid-template-columns:1fr 1.12fr; gap:12px }
+.hr-qualification label { min-width:0 }
+.hr-request .field { min-width:0; max-width:100%; height:48px; display:block; font:400 16px/1.45 Inter,Arial,sans-serif; border:1px solid #7d9084; padding:11px 13px; margin-top:4px; color:var(--ink); background:#fff; border-radius:9px }
+.hr-request small { display:block; font-weight:400; font-size:12px; margin-top:4px }
+.hospital main .hr-request .hr-privacy { margin:0; font-size:13px }
+.hr-request .hr-next[hidden] { display:none }
+.hr-next { padding-block:8px }
+.hr-services article { border-top:2px solid var(--line); padding:22px 0 10px }
+.hr-more { border-top:1px solid var(--line); padding:5px 0 }
+.hr-more .hr-links,.hr-guides { margin:12px 0 20px }
+.hr-guides { display:grid; gap:16px }
+@media(max-width:1020px){
+ .hr-work { grid-template-columns:minmax(0,1fr); gap:20px }
+ .hr-work article { flex-direction:row; align-items:center; gap:clamp(20px,4vw,38px) }
+ .hr-work video { max-width:155px }
+ .hr-work article > div { min-width:0 }
+}
+@media(max-width:860px){
+ .hr-split { grid-template-columns:minmax(0,1fr); gap:28px }
+ .hr-cover { width:100%; max-width:540px }
+ .hr-services { grid-template-columns:minmax(0,1fr); gap:14px }
+ .hr-request .hr-split { gap:12px }
+ .hospital main h1 { font-size:clamp(29px,8.55vw,52px) }
+ .hospital main .hr-intro { max-width:62ch }
+}
+@media(max-width:650px){
+ .hospital .navrow { height:64px }
+ .hospital .nav.open { top:64px; gap:16px }
+ .hospital .mobilebar { grid-template-columns:.8fr 1fr 1.3fr; padding-bottom:env(safe-area-inset-bottom,0px) }
+ .hospital .mobilebar a { min-height:48px; display:flex; align-items:center; justify-content:center; font-size:13px; padding:9px 4px }
+ .hospital .mobilebar a:last-child { color:var(--pine); background:var(--lime) }
+ .hospital:has(.leadform input:focus) .mobilebar { display:none }
+ .hospital .footer { padding-bottom:calc(74px + env(safe-area-inset-bottom,0px)) }
+ .hospital main .wrap { padding-inline:20px }
+ .hospital main .hr-label { font-size:11px; letter-spacing:.09em; margin-bottom:10px }
+ .hospital main .hr-intro { font-size:16px; margin:12px 0 16px }
+ .hr-hero { padding:25px 0 32px }
+ .hr-path { padding-top:14px; font-size:15px }
+ .hr-btn { font-size:15px; padding:13px 14px; gap:8px; width:100% }
+ .hr-caption { padding:14px 16px }
+ .hr-caption small { font-size:12px }
+ .hr-cover { border-radius:16px }
+ .hr-block { padding:44px 0 }
+ .hr-sample,.hr-request form { padding:20px; border-radius:17px }
+ .hr-sample dt { font-size:12px }
+ .hr-work article { padding:18px; gap:18px }
+ .hr-work video { max-width:140px }
+ .hr-work article > div { gap:10px }
+ .hr-work,.hr-services { margin:24px 0 }
+ .hr-request:has(.leadform:focus-within) .hr-privacy { padding-bottom:12px }
+ .hospital main #lead-form { scroll-margin-top:76px }
+ .hr-hero .hr-split { gap:22px }
+}
+@media(max-width:545px){
+ .hr-work article { display:block }
+ .hr-work article::after { content:''; display:table; clear:both }
+ .hr-work video { float:right; width:39%; max-width:145px; margin:0 0 12px 16px }
+ .hr-work article > div { display:block }
+ .hospital main .hr-work article p { margin:12px 0 }
+ .hospital main .hr-work article .hr-label { margin-top:0 }
+}
+@media(max-width:490px){ .hr-qualification { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:375px){
+ .hospital main .wrap { padding-inline:16px }
+ .hr-sample,.hr-request form,.hr-work article { padding:16px }
+ .hr-path .hr-btn { font-size:14px; padding-inline:10px }
+ .hr-work video { float:none; margin:0 auto 20px; width:146px; max-width:100% }
+}
+@media(prefers-reduced-motion:reduce){html { scroll-behavior:auto }}
