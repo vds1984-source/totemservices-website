@@ -167,6 +167,11 @@ if (!$rateLimit['allowed']) {
     totem_respond(429, 'Too many enquiries have been submitted from this connection. Please wait ' . $waitText . ' and try again, or contact us on WhatsApp.');
 }
 
+// Only the dedicated controller defines this constant. Other forms keep their normal path.
+if (defined('TOTEM_LOCAL_AUDIT')) {
+    $auditReceipt = totem_audit_begin($validation, $_POST);
+}
+
 // Capture is opt-in through complete server configuration; never through a request.
 require_once __DIR__ . '/enquiry-outbox.php';
 try {
@@ -174,6 +179,7 @@ try {
     if ($outboxSettings['enabled']) {
         $outboxPost = totem_outbox_prepare_submission($_POST);
         totem_outbox_enqueue($outboxPost, time(), $_SERVER['DOCUMENT_ROOT'] ?? '');
+        if (defined('TOTEM_LOCAL_AUDIT')) define('TOTEM_AUDIT_RECORDED', true);
     }
 } catch (TotemOutboxInput $error) {
     totem_respond(422, 'Reload the form to obtain a valid submission reference.');
@@ -215,6 +221,7 @@ if ($smtpPassword === '') {
 
 if ($smtpPassword === '') {
     error_log('Totem contact form: SMTP password not configured');
+    if (defined('TOTEM_AUDIT_RECORDED')) totem_audit_receipt($auditReceipt);
     totem_respond(503, 'Enquiry delivery is temporarily unavailable. Please contact us on WhatsApp.');
 }
 
@@ -248,10 +255,11 @@ $body = implode("\n", $lines);
 
 try {
     smtp_send_mail($smtpHost, $smtpPort, $smtpUser, $smtpPassword, $recipient, $email, $subject, $body);
+    if (defined('TOTEM_LOCAL_AUDIT')) totem_audit_receipt($auditReceipt);
     totem_respond(200, 'Thank you. Your enquiry has been sent to the Totem team.');
 } catch (Throwable $e) {
     // Never expose SMTP details to the visitor.
     error_log('Totem contact form SMTP error: ' . $e->getMessage());
+    if (defined('TOTEM_AUDIT_RECORDED')) totem_audit_receipt($auditReceipt);
     totem_respond(503, 'Enquiry delivery is temporarily unavailable. Please contact us on WhatsApp.');
 }
-
