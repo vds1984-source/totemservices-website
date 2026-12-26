@@ -1,52 +1,73 @@
 document.addEventListener('DOMContentLoaded',()=>{
 
-  // Preserve only campaign labels for this tab, for at most 30 minutes.
-  // Enquiry contents, personal details and full URLs are never stored here.
+  // Isolate the Business Profile website and appointment journeys. Keep no contact data.
   const campaignKeys=['source','medium','campaign','term','content'];
+  const profileKeys=['source','medium','campaign','content'];
   const campaignStorageKey='totem_campaign_v1';
   const campaignLifetime=30*60*1000;
-  const campaignNow=Date.now();
   const campaignQuery=new URLSearchParams(window.location.search);
-  let campaignFields={};
-
-  for(const key of campaignKeys){
-    const value=campaignQuery.get('utm_'+key);
-    if(value){
-      const clean=Array.from(value.replace(/[\u0000-\u001f\u007f]/g,'').trim()).slice(0,200).join('');
-      if(clean) campaignFields[key]=clean;
-    }
-  }
-
-  if(Object.keys(campaignFields).length){
-    // A new campaign replaces the previous campaign; never combine two touches.
+  const auditForm=document.getElementById('audit-form');
+  const tags=[...campaignQuery.keys()].filter(k=>/^utm_/i.test(k));
+  const paid=[...campaignQuery.keys()].some(k=>/^(?:gclid|dclid|wbraid|gbraid|fbclid|msclkid|ttclid|gad_source|gad_campaignid)$/i.test(k));
+  const profileCampaign='gbp_kurukshetra';
+  const slot=fields=>{
+    if(!fields || Object.keys(fields).length!==4 ||
+       !profileKeys.every(k=>Object.prototype.hasOwnProperty.call(fields,k)))return '';
+    if(fields.source!=='google'||fields.medium!=='organic'||fields.campaign!==profileCampaign)return '';
+    return ['website','appointment'].includes(fields.content) ? fields.content : '';
+  };
+  const clean=s=>typeof s==='string' ? Array.from(s.replace(/[\u0000-\u001f\u007f]/g,'').trim()).slice(0,200).join('') : '';
+  let fields={},captured=Date.now();
+  const fresh=()=>{const age=Date.now()-captured;return age>=0&&age<campaignLifetime;};
+  const currentProfile=()=>fresh()?slot(fields):'';
+  // The only value exposed to other event handlers is a fixed label or an empty string.
+  window.totemProfileEntry=currentProfile;
+  const clear=()=>{try{window.sessionStorage.removeItem(campaignStorageKey);}catch{/* Optional. */}};
+  const restore=()=>{
+    fields={};
     try{
-      window.sessionStorage.setItem(campaignStorageKey,JSON.stringify({
-        captured_at:campaignNow,
-        fields:campaignFields
-      }));
-    }catch(storageError){ /* Current-page attribution still works. */ }
-  }else{
-    try{
-      const saved=JSON.parse(window.sessionStorage.getItem(campaignStorageKey) || 'null');
-      if(saved && Number.isFinite(saved.captured_at) &&
-         saved.captured_at<=campaignNow && campaignNow-saved.captured_at<campaignLifetime &&
-         saved.fields && typeof saved.fields==='object' && !Array.isArray(saved.fields)){
-        for(const key of campaignKeys){
-          if(typeof saved.fields[key]==='string'){
-            const clean=Array.from(saved.fields[key].replace(/[\u0000-\u001f\u007f]/g,'').trim()).slice(0,200).join('');
-            if(clean) campaignFields[key]=clean;
-          }
-        }
-      }else if(saved){
-        window.sessionStorage.removeItem(campaignStorageKey);
+      const saved=JSON.parse(window.sessionStorage.getItem(campaignStorageKey)||'null');
+      if(!saved)return;
+      captured=saved.captured_at;
+      if(!Number.isFinite(captured)||!fresh()||!saved.fields||typeof saved.fields!=='object'||
+         Array.isArray(saved.fields))return clear();
+      const reserved=clean(saved.fields.campaign).toLowerCase()===profileCampaign;
+      if(reserved&&!slot(saved.fields))return clear();
+      for(const k of campaignKeys){
+        const v=clean(saved.fields[k]);
+        if(v)fields[k]=v;
       }
-    }catch(storageError){ /* Storage is optional; forms remain usable. */ }
+    }catch{/* Missing session storage must not block enquiries. */}
+  };
+  if(tags.length||paid){
+    // A new source always closes the previous touch, even if this URL is malformed.
+    clear();
+    const reserved=[...campaignQuery].some(([k,v])=>
+      k.toLowerCase()==='utm_campaign' && clean(v).toLowerCase()===profileCampaign);
+    for(const k of campaignKeys){
+      const v=clean(campaignQuery.get('utm_'+k));
+      if(v)fields[k]=v;
+    }
+    if(reserved&&(paid||tags.length!==4||!slot(fields)||
+      !profileKeys.every(k=>campaignQuery.getAll('utm_'+k).length===1 &&
+        campaignQuery.get('utm_'+k)===fields[k])))fields={};
+    // Hospital campaigns keep their own direct form policy.
+    if(Object.keys(fields).length&&(!auditForm||slot(fields))){
+      try{window.sessionStorage.setItem(campaignStorageKey,JSON.stringify({captured_at:captured,fields}));}
+      catch{/* Current-page attribution still works. */}
+    }
+  }else restore();
+  // A restored tab must not reclaim an old source after a different campaign.
+  window.addEventListener('pageshow',event=>{if(event.persisted)restore();});
+  if(auditForm){
+    auditForm.addEventListener('formdata',event=>{
+      if(currentProfile())for(const k of profileKeys)event.formData.set('UTM_'+k,fields[k]);
+    });
   }
-
-  const trackContactEvent=(eventName,parameters)=>{
+  const trackContactEvent=(eventName,parameters,entry=currentProfile())=>{
     try{
-      if(typeof gtag==='function') gtag('event',eventName,parameters);
-    }catch(trackingError){ /* Analytics must not interrupt contact actions. */ }
+      if(typeof gtag==='function')gtag('event',eventName,entry?{...parameters,profile_entry:entry}:parameters);
+    }catch{/* Tracking must not interrupt contact actions. */}
   };
 
   // A phone or WhatsApp click is an intent signal, not a delivered enquiry.
@@ -72,7 +93,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(link.closest('.form-status')) placement='form_fallback';
     else if(link.closest('.mobilebar')) placement='mobile_bar';
     else if(link.closest('.utility')) placement='utility';
-    else if(link.closest('.footer')) placement='footer';
+    else if(link.closest('.footer,footer')) placement='footer';
     else if(link.classList.contains('wa')) placement='floating_button';
     else if(link.closest('.header')) placement='header';
 
@@ -133,7 +154,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
     const receiptFields=['Name','Business','Phone','Email','City','Industry','Service','Budget','Challenge','FormType',
       ...campaignKeys.map(key=>'UTM_'+key)];
-    let attemptedPayload=null;
+    let attemptedPayload=null, attemptProfile=null;
     const newSubmissionId=()=>{
       try{
         if(typeof window.crypto?.randomUUID==='function') return window.crypto.randomUUID();
@@ -149,6 +170,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     };
     const resetSubmission=()=>{
       attemptedPayload=null;
+      attemptProfile=null;
       submissionInput.value=newSubmissionId();
     };
     resetSubmission();
@@ -159,8 +181,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     // Keep campaign labels available when a visitor reaches a form from another page.
     const applyCampaignFields=()=>{
       for(const key of campaignKeys){
-        const value=campaignFields[key];
-        if(!value) continue;
+        const value=fresh() ? fields[key] : '';
+        if(!value){
+          form.querySelector('[name="UTM_'+key+'"]')?.remove();
+          continue;
+        }
         let input=form.querySelector(`[name="UTM_${key}"]`);
         if(!input){
           input=document.createElement('input');
@@ -172,6 +197,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
     };
     applyCampaignFields();
+    window.addEventListener('pageshow',event=>{if(event.persisted)applyCampaignFields();});
 
     form.addEventListener('submit',async e=>{
 
@@ -196,6 +222,15 @@ document.addEventListener('DOMContentLoaded',()=>{
 
       applyCampaignFields();
       const fd=new FormData(form);
+      // A retry of the same request keeps the original receipt and attribution
+      // across expiry. Never attach that source to an edited or a new enquiry.
+      const details=JSON.stringify(receiptFields.filter(k=>!k.startsWith('UTM_')).map(k=>String(fd.get(k)??'')));
+      if(attemptProfile && attemptProfile.details===details && attemptProfile.time===captured &&
+         !fresh() && slot(fields)===attemptProfile.entry){
+        for(const key of profileKeys)fd.set('UTM_'+key,fields[key]);
+      }
+      const submittedEntry=slot(Object.fromEntries(profileKeys.map(k=>[k,fd.get('UTM_'+k)])));
+      attemptProfile=submittedEntry?{details,time:captured,entry:submittedEntry}:null;
       const payload=JSON.stringify(receiptFields.map(key=>String(fd.get(key) ?? '').replace(/\r\n?/g,'\n').trim()));
       if(attemptedPayload!==null && attemptedPayload!==payload) submissionInput.value=newSubmissionId();
       attemptedPayload=payload;
@@ -282,7 +317,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           trackContactEvent('generate_lead',{
               event_category:'Website Enquiry',
               form_type:formType
-          });
+          },submittedEntry);
 
           try{
             if(typeof fbq==='function') fbq('track','Lead');

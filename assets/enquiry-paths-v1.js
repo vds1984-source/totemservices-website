@@ -42,6 +42,8 @@
 ]);
   const send = (event, fields) => {
     try {
+      const entry = window.totemProfileEntry?.();
+      if (entry === 'website' || entry === 'appointment') fields.profile_entry = entry;
       if (typeof window.gtag === 'function') window.gtag('event', event, fields);
     } catch (_) { /* Navigation and forms never depend on analytics. */ }
   };

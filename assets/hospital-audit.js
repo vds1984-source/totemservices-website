@@ -10,9 +10,12 @@
   const params = new URLSearchParams(location.search);
   let submitting = false;
   let requested = false;
-  const track = action => {
+  const profile = () => typeof window.totemProfileEntry === 'function' ? window.totemProfileEntry() : '';
+  const track = (action, entry = profile()) => {
     try {
-      if (typeof window.gtag === 'function') window.gtag('event', action, { form_type:'business_audit' });
+      const fields = { form_type:'business_audit' };
+      if (entry === 'website' || entry === 'appointment') fields.profile_entry = entry;
+      if (typeof window.gtag === 'function') window.gtag('event', action, fields);
     } catch { /* Contact remains available if analytics is blocked. */ }
   };
   form.elements.started_at.value = String(Math.floor(Date.now()/1000));
@@ -32,8 +35,13 @@
     const number = cleanMobile();
     if (!form.reportValidity() || !number) return;
     const data = new FormData(form);
+    const entry = data.get('UTM_campaign') === 'gbp_kurukshetra' ? data.get('UTM_content') : '';
+    // Only the shared handler may write a Business Profile touch.
+    const reserved = [...params].some(([k,v]) =>
+      k.toLowerCase() === 'utm_campaign' && v.trim().toLowerCase() === 'gbp_kurukshetra');
     data.set('Phone', number);
     for (const key of ['source','medium','campaign','content','term']) {
+      if (reserved || entry) break;
       const val = params.get('utm_'+key);
       if (val && /^[\w.-]{1,100}$/.test(val)) data.set('UTM_'+key,val);
     }
@@ -45,7 +53,7 @@
     try {
       const response = await fetch(form.action, {method:'POST',headers:{Accept:'application/json'},body:data});
       const result = await response.json();
-      if (!response.ok || !result.ok || !/^HA-[A-F0-9]{12}$/.test(result.reference || '')) {
+      if (!response.ok || result.ok !== true || !/^HA-[A-F0-9]{12}$/.test(result.reference || '')) {
         status.textContent = response.ok ? 'Please call Totem on +91 82784 16000 to check your request.' :
           (result.message || 'Please check your details or call Totem on +91 82784 16000.');
         status.focus();
@@ -63,7 +71,7 @@
       document.getElementById('entry').hidden = true;
       receipt.hidden = false;
       receipt.focus();
-      track('audit_pending');
+      track('audit_pending',entry);
     } catch {
       status.textContent = 'We could not confirm delivery. Please call +91 82784 16000 before trying again.';
       status.focus();
